@@ -1,4 +1,5 @@
 const Header = (props) => {
+  console.log(props)
   return (
     <div>
       <h1>{props.course}</h1>
@@ -9,17 +10,19 @@ const Header = (props) => {
 const Part = (props) => {
   return (
     <div>
-      <p>{props.part} {props.exercises}</p>
+      {props.name} {props.exercises}
     </div>
   )
 }
 
 const Content = (props) => {
+  console.log(props)
   return (
     <div>
-      <Part part={props.parts[0].part} exercises={props.parts[0].exercises} />
-      <Part part={props.parts[1].part} exercises={props.parts[1].exercises} />
-      <Part part={props.parts[2].part} exercises={props.parts[2].exercises} />
+      <Part name={props.name1} exercises={props.exercises1} />
+      <Part name={props.name2} exercises={props.exercises2} />
+      <Part name={props.name3} exercises={props.exercises3} />
+
     </div>
   )
 }
@@ -27,27 +30,40 @@ const Content = (props) => {
 const Total = (props) => {
   return (
     <div>
-      <p>Number of exercises {props.parts[0].exercises + props.parts[1].exercises + props.parts[2].exercises}</p>
+      <p>
+        Number of exercises {props.exercises1 + props.exercises2 + props.exercises3 }
+      </p>
     </div>
   )
 }
 
 const App = () => {
   const course = 'Half Stack application development'
-  const contentInfo = [
-    { part:'Fundamentals of React', exercises: 10 },
-    { part:'Using props to pass data', exercises: 7 },
-    { part:'State of a component', exercises: 14 },
-  ]
+  const part1 = { 
+    name: 'Fundamentals of React',
+    exercises: 10
+  }
+  const part2 = {
+    name: 'Using props to pass data',
+    exercises: 7
+  }
+  const part3 = {
+    name: 'State of a component',
+    exercises: 14
+  }
 
   return (
     <div>
       <Header course={course} />
-      <Content 
-        parts={contentInfo}
+      <Content
+        name1={part1.name} exercises1={part1.exercises}
+        name2={part2.name} exercises2={part2.exercises}
+        name3={part3.name} exercises3={part3.exercises}
       />
       <Total 
-        parts={contentInfo}
+        exercises1={part1.exercises} 
+        exercises2={part2.exercises}
+        exercises3={part3.exercises}
       />
     </div>
   )
