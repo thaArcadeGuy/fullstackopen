@@ -13,12 +13,28 @@ const Statistics = (props) => {
   return (
     <>
      <h2>statistics</h2>
-     <p>good {props.good}</p>
-     <p>neutral {props.neutral}</p>
-     <p>bad {props.bad}</p>
-     <p>all {props.all}</p>
-     <p>average {props.average}</p>
-     <p>positive {props.positive} %</p>
+     <StatisticLine text="good" value={props.good} />
+     <StatisticLine text="neutral" value={props.neutral} />
+     <StatisticLine text="bad" value={props.bad} />
+     <StatisticLine text="all" value={props.all} />
+     <StatisticLine text="average" value={props.average} />
+     <StatisticLine text="positive" value={props.positive} />
+    </>
+  )
+}
+
+const StatisticLine = (props) => {
+  return (
+    <>
+     <p>{props.text} {props.value}</p>
+    </>
+  )
+}
+
+const Button = (props) => {
+  return (
+    <>
+      <button onClick={props.onClick}>{props.text}</button>
     </>
   )
 }
@@ -44,9 +60,9 @@ function App() {
     <>
       <h1>give feedback</h1>
 
-      <button onClick={handleGoodClicks}>good</button>
-      <button onClick={handleNeutralClicks}>neutral</button>
-      <button onClick={handleBadClicks}>bad</button>
+      <Button onClick={handleGoodClicks} text="good" />
+      <Button onClick={handleNeutralClicks} text="neutral" />
+      <Button onClick={handleBadClicks} text="bad" />
 
       <Statistics
         good={good}
