@@ -1,6 +1,15 @@
 import { useState } from 'react'
 
 const Statistics = (props) => {
+  if (props.all === 0) {
+    return (
+      <>
+        <h2></h2>
+        <p>No feedback given</p>
+      </>
+    )
+  }
+
   return (
     <>
      <h2>statistics</h2>
@@ -9,7 +18,7 @@ const Statistics = (props) => {
      <p>bad {props.bad}</p>
      <p>all {props.all}</p>
      <p>average {props.average}</p>
-     <p>positive {props.positive}</p>
+     <p>positive {props.positive} %</p>
     </>
   )
 }
@@ -28,7 +37,7 @@ function App() {
   const handleBadClicks = () => setBad(bad + 1)
 
   const total = good + neutral + bad
-  const average = total / 3
+  const average = (good - bad) / total
   const positive = (good / total) * 100
 
   return (
