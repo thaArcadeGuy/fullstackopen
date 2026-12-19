@@ -1,5 +1,19 @@
 import { useState } from 'react'
 
+const Statistics = (props) => {
+  return (
+    <>
+     <h2>statistics</h2>
+     <p>good {props.good}</p>
+     <p>neutral {props.neutral}</p>
+     <p>bad {props.bad}</p>
+     <p>all {props.all}</p>
+     <p>average {props.average}</p>
+     <p>positive {props.positive}</p>
+    </>
+  )
+}
+
 function App() {
   const [good, setGood] = useState(0)
   const [neutral, setNeutral] = useState(0)
@@ -25,13 +39,14 @@ function App() {
       <button onClick={handleNeutralClicks}>neutral</button>
       <button onClick={handleBadClicks}>bad</button>
 
-      <h2>statistics</h2>
-      <p>good {good}</p>
-      <p>neutral {neutral}</p>
-      <p>bad {bad}</p>
-      <p>all {total}</p>
-      <p>average {average}</p>
-      <p>positive {positive} %</p>
+      <Statistics
+        good={good}
+        neutral={neutral}
+        bad={bad}
+        all={total}
+        average={average}
+        positive={positive}
+      />
     </>
   )
 }
