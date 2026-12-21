@@ -26,13 +26,25 @@ function App() {
     setVotes(copy)
   }
 
+  console.log(votes)
+
+  const maxVotes = Math.max(...votes)
+  console.log(maxVotes)
+  const topAnecdote = votes.indexOf(maxVotes)
+  console.log(topAnecdote)
+
   return (
     <div>
-      {anecdotes[selected]}
+      <h1>Anecdote of the day</h1>
+      <p>{anecdotes[selected]}</p>
       <p>has {votes[selected]} votes</p>
 
       <button onClick={handleVotes}>vote</button>
       <button onClick={handleNextAnecdote}>next anecdote</button>
+
+      <h2>Anecdote with most votes</h2>
+      <p>{anecdotes[topAnecdote]}</p>
+      <p>has {votes[topAnecdote]} votes</p>
     </div>
   )
 }
